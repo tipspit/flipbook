@@ -135,8 +135,12 @@ func _bake() -> void:
 				slot_seq[row * _frame_grid.x + col] = slot
 		_slot_seqs.append(slot_seq)
 	
-	# Save the last, partially filled page.
-	if _next_slot % _slots_per_page != 0:
+	# If the last page is partially filled, crop and save it.
+	var slots: int = _next_slot % _slots_per_page
+	if slots != 0:
+		var size := Vector2i(mini(slots, _page_grid.x), (slots - 1) / _page_grid.x + 1) * _slot_px
+		_page_d.crop(size.x, size.y)
+		_page_n.crop(size.x / _n, size.y / _n)
 		_save_pages()
 	
 	# Save the atlas resource for the flipbook.
